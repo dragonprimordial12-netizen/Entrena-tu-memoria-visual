@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Guía y juegos para entrenar la memoria visual, la concentración y el recuerdo de parejas.">
+  <title>Entrena tu memoria | Guía y juegos</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101522;
+      --panel: #192235;
+      --panel-2: #222e45;
+      --text: #f4f6fb;
+      --muted: #b7c2d6;
+      --accent: #8ee3c1;
+      --accent-2: #9bb8ff;
+      --danger: #ff9d9d;
+      --border: #35435d;
+      --shadow: 0 14px 35px rgba(0,0,0,.22);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #253656 0, var(--bg) 42rem);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header, main, footer { width: min(1050px, calc(100% - 32px)); margin-inline: auto; }
+    header { padding: 48px 0 24px; }
+    .eyebrow { color: var(--accent); font-weight: 750; letter-spacing: .08em; text-transform: uppercase; font-size: .78rem; }
+    h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.08; margin: 10px 0; }
+    h2 { line-height: 1.2; margin-top: 0; }
+    h3 { margin-bottom: 8px; }
+    p { color: var(--muted); }
+    .lead { max-width: 720px; font-size: 1.12rem; }
+    .pill { display: inline-block; padding: 5px 11px; border: 1px solid var(--border); border-radius: 999px; color: var(--accent); font-size: .85rem; }
+    main { display: grid; gap: 20px; padding-bottom: 42px; }
+    section, .hero-card {
+      background: rgba(25,34,53,.94);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: clamp(18px, 3vw, 28px);
+      box-shadow: var(--shadow);
+    }
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+    .tip { background: var(--panel-2); border-radius: 14px; padding: 16px; }
+    .tip strong { color: var(--text); }
+    .steps { padding-left: 1.25rem; color: var(--muted); }
+    .steps li { margin: 9px 0; }
+    .steps strong { color: var(--text); }
+    .note { border-left: 4px solid var(--accent); padding: 12px 15px; background: #1d3440; border-radius: 8px; color: #e4fff5; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0; }
+    button, select {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 14px;
+      color: var(--text);
+      background: #293852;
+      font: inherit;
+    }
+    button { cursor: pointer; font-weight: 700; }
+    button:hover { filter: brightness(1.15); }
+    button:focus-visible, select:focus-visible, .memory-card:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+    .primary { background: var(--accent); color: #10231d; border-color: transparent; }
+    .stats { display: flex; gap: 18px; flex-wrap: wrap; color: var(--muted); }
+    .stats strong { color: var(--text); }
+    .game-board {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .memory-card {
+      min-height: 88px;
+      border-radius: 14px;
+      border: 1px solid #465775;
+      background: linear-gradient(145deg, #344665, #25344d);
+      color: white;
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      display: grid;
+      place-items: center;
+      transition: transform .15s ease, background .15s ease;
+      user-select: none;
+    }
+    .memory-card:hover { transform: translateY(-2px); }
+    .memory-card.revealed, .memory-card.matched { background: #e4f5ef; color: #17372c; border-color: #8ee3c1; }
+    .memory-card.matched { opacity: .78; cursor: default; }
+    .game-message { min-height: 28px; color: var(--accent); font-weight: 700; }
+    .small { font-size: .9rem; }
+    .practice-list { display: grid; gap: 12px; }
+    .practice-item { background: var(--panel-2); border-radius: 14px; padding: 15px; }
+    .practice-item p { margin: 5px 0 0; }
+    footer { padding: 0 0 32px; color: var(--muted); text-align: center; font-size: .9rem; }
+    @media (max-width: 650px) {
+      .two-col { grid-template-columns: 1fr; }
+      .game-board { grid-template-columns: repeat(4, minmax(0,1fr)); }
+      .memory-card { min-height: 76px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">🧠 Entrenamiento mental</div>
+    <h1>Entrena tu memoria visual</h1>
+    <p class="lead">Aprende a recordar dónde están las cartas, encuentra parejas y mejora poco a poco tu concentración. No hace falta memorizarlo todo de golpe: utiliza un método sencillo y practica.</p>
+    <span class="pill">Guía + consejos + juego interactivo</span>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. ¿Qué juego estamos practicando?</h2>
+      <p>Es un juego de memoria, también conocido como <strong>Memory Match</strong>. Se colocan varias cartas boca arriba durante unos segundos. Después se ponen boca abajo y hay que descubrir dos cartas cada vez hasta encontrar las que tienen el mismo dibujo.</p>
+      <div class="two-col">
+        <div class="tip"><strong>Objetivo</strong><p>Recordar el dibujo y la posición de cada carta para encontrar sus parejas.</p></div>
+        <div class="tip"><strong>Habilidades que entrenas</strong><p>Memoria visual, atención, concentración y recuerdo de ubicaciones.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. El método: orden y parejas a la vez</h2>
+      <p>Estos dos consejos no se contradicen. Se utilizan juntos:</p>
+      <ol class="steps">
+        <li><strong>Recorre las cartas de izquierda a derecha y de arriba abajo.</strong> Es una ruta para observarlas todas sin saltarte ninguna.</li>
+        <li><strong>Mientras recorres esa ruta, busca asociaciones.</strong> Si ves dos dibujos iguales, intenta recordar que forman una pareja y dónde está cada uno.</li>
+        <li><strong>Guarda la posición.</strong> Puedes numerar mentalmente las cartas: 1, 2, 3… o recordar “dragón arriba a la izquierda”.</li>
+        <li><strong>Cuando las cartas se oculten, recuerda el dibujo y su ubicación.</strong> Si encuentras una carta, busca en tu memoria dónde viste su pareja.</li>
+      </ol>
+      <div class="note"><strong>La idea clave:</strong> mira en un orden fijo para organizar la observación y, al mismo tiempo, recuerda las parejas y sus posiciones. No tienes que elegir entre una cosa y la otra.</div>
+    </section>
+
+    <section>
+      <h2>3. Consejos para memorizar mejor</h2>
+      <div class="practice-list">
+        <div class="practice-item"><strong>👀 Observa con atención.</strong><p>Fíjate en el dibujo, el color y la posición de cada carta.</p></div>
+        <div class="practice-item"><strong>🧩 Crea asociaciones.</strong><p>Relaciona el dibujo con un lugar: “la abeja está en la esquina inferior derecha”.</p></div>
+        <div class="practice-item"><strong>🗺️ Usa siempre la misma ruta.</strong><p>Empieza por arriba a la izquierda y avanza hacia la derecha; después pasa a la fila siguiente.</p></div>
+        <div class="practice-item"><strong>⏸️ Haz una pausa breve.</strong><p>Antes de elegir, intenta recordar dónde viste la pareja. No pulses al azar si puedes recuperar la información.</p></div>
+        <div class="practice-item"><strong>🔁 Repite sin frustrarte.</strong><p>Si fallas, observa qué posición olvidaste y vuelve a intentarlo. Los errores también te ayudan a aprender.</p></div>
+        <div class="practice-item"><strong>📈 Aumenta la dificultad poco a poco.</strong><p>Empieza con pocas parejas. Cuando te resulte fácil, añade más cartas o reduce el tiempo de observación.</p></div>
+      </div>
+    </section>
+
+    <section id="juego">
+      <h2>4. Juego práctico: encuentra las parejas</h2>
+      <p>Memoriza las cartas que se muestran, pulsa «Ocultar cartas» y después descubre dos cartas por turno. El juego comprueba si coinciden.</p>
+      <div class="controls">
+        <label for="level">Dificultad:</label>
+        <select id="level">
+          <option value="3">Fácil · 3 parejas</option>
+          <option value="5" selected>Normal · 5 parejas</option>
+          <option value="6">Difícil · 6 parejas</option>
+          <option value="8">Experto · 8 parejas</option>
+        </select>
+        <button class="primary" id="startBtn" type="button">Nueva partida</button>
+        <button id="hideBtn" type="button">Ocultar cartas</button>
+      </div>
+      <div class="stats" aria-live="polite">
+        <span>Intentos: <strong id="attempts">0</strong></span>
+        <span>Parejas: <strong id="found">0</strong>/<strong id="total">5</strong></span>
+        <span>Tiempo para memorizar: <strong id="countdown">—</strong></span>
+      </div>
+      <div id="gameMessage" class="game-message" role="status">Primero observa las cartas. Cuando estés listo, ocúltalas.</div>
+      <div id="board" class="game-board" aria-label="Tablero de cartas de memoria"></div>
+      <p class="small">Consejo de práctica: antes de pulsar una carta, di mentalmente su dibujo y recuerda dónde podría estar su pareja.</p>
+    </section>
+
+    <section>
+      <h2>5. Otras prácticas rápidas</h2>
+      <div class="practice-list">
+        <div class="practice-item"><strong>Reto de posiciones</strong><p>Mira cinco objetos colocados sobre una mesa. Cierra los ojos y trata de recordar el orden y la ubicación de cada uno.</p></div>
+        <div class="practice-item"><strong>Reto de observación</strong><p>Observa una imagen durante 20 segundos. Después, sin mirarla, recuerda cinco detalles.</p></div>
+        <div class="practice-item"><strong>Reto de parejas</strong><p>Empieza con tres parejas. Cuando las encuentres con facilidad, prueba con cinco, seis y ocho parejas.</p></div>
+        <div class="practice-item"><strong>Reto de recuerdo</strong><p>Después de una ronda, explica qué cartas recordaste bien y cuáles confundiste. Así puedes ajustar tu estrategia.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>6. Rutina sencilla de entrenamiento</h2>
+      <ol class="steps">
+        <li>Juega una ronda fácil para calentar.</li>
+        <li>Juega dos rondas de dificultad normal.</li>
+        <li>Descansa un minuto y recuerda qué posiciones te costaron.</li>
+        <li>Prueba una ronda difícil solo si te sientes preparado.</li>
+        <li>Termina cuando notes cansancio; practicar con atención es mejor que jugar deprisa.</li>
+      </ol>
+      <p><strong>Recuerda:</strong> no se trata de tener una memoria perfecta ni de ganar siempre. Se trata de practicar, aprender de los fallos y mejorar gradualmente.</p>
+    </section>
+  </main>
+
+  <footer>Hecho para practicar la memoria visual · Puedes guardar este archivo como <strong>index.html</strong> en tu repositorio de GitHub.</footer>
+
+  <script>
+    const symbols = ["🐉","🐝","🦋","🐺","🐢","🦊","🦉","🐬"];
+    const board = document.getElementById("board");
+    const level = document.getElementById("level");
+    const attemptsEl = document.getElementById("attempts");
+    const foundEl = document.getElementById("found");
+    const totalEl = document.getElementById("total");
+    const countdownEl = document.getElementById("countdown");
+    const messageEl = document.getElementById("gameMessage");
+    const hideBtn = document.getElementById("hideBtn");
+
+    let cards = [];
+    let first = null;
+    let second = null;
+    let locked = false;
+    let attempts = 0;
+    let found = 0;
+    let memorizing = true;
+    let timer = null;
+    let hideTimeout = null;
+
+    function shuffle(array) {
+      const result = [...array];
+      for (let i = result.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [result[i], result[j]] = [result[j], result[i]];
+      }
+      return result;
+    }
+
+    function render() {
+      board.innerHTML = "";
+      cards.forEach((card, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "memory-card" + (card.revealed ? " revealed" : "") + (card.matched ? " matched" : "");
+        button.textContent = card.revealed || card.matched ? card.symbol : "❔";
+        button.setAttribute("aria-label", card.revealed || card.matched ? `Carta ${index + 1}: ${card.symbol}` : `Carta ${index + 1}, oculta`);
+        button.disabled = card.matched || locked || (!memorizing && !card.revealed && false);
+        button.addEventListener("click", () => choose(index));
+        board.appendChild(button);
+      });
+    }
+
+    function updateStats() {
+      attemptsEl.textContent = attempts;
+      foundEl.textContent = found;
+      totalEl.textContent = cards.length / 2;
+    }
+
+    function showAll() {
+      cards.forEach(card => card.revealed = true);
+      memorizing = true;
+      render();
+    }
+
+    function hideAll() {
+      if (!memorizing) return;
+      cards.forEach(card => { if (!card.matched) card.revealed = false; });
+      memorizing = false;
+      countdownEl.textContent = "¡A jugar!";
+      messageEl.textContent = "¡Ahora encuentra las parejas! Puedes descubrir dos cartas por turno.";
+      hideBtn.disabled = true;
+      render();
+    }
+
+    function startCountdown(seconds) {
+      let remaining = seconds;
+      countdownEl.textContent = remaining + " s";
+      clearInterval(timer);
+      timer = setInterval(() => {
+        remaining--;
+        countdownEl.textContent = remaining > 0 ? remaining + " s" : "¡Ya!";
+        if (remaining <= 0) {
+          clearInterval(timer);
+          hideAll();
+        }
+      }, 1000);
+    }
+
+    function newGame() {
+      clearInterval(timer);
+      clearTimeout(hideTimeout);
+      const count = Number(level.value);
+      const chosen = shuffle(symbols).slice(0, count);
+      cards = shuffle([...chosen, ...chosen]).map(symbol => ({symbol, revealed: true, matched: false}));
+      first = null;
+      second = null;
+      locked = false;
+      attempts = 0;
+      found = 0;
+      memorizing = true;
+      hideBtn.disabled = false;
+      messageEl.textContent = "Memoriza los dibujos y sus posiciones. Puedes ocultarlos cuando estés listo.";
+      updateStats();
+      render();
+      startCountdown(8 + count);
+    }
+
+    function choose(index) {
+      if (memorizing || locked) return;
+      const card = cards[index];
+      if (!card || card.matched || card.revealed) return;
+      card.revealed = true;
+      render();
+
+      if (first === null) {
+        first = index;
+        messageEl.textContent = "Primera carta descubierta. Busca su pareja.";
+        return;
+      }
+
+      second = index;
+      attempts++;
+      updateStats();
+
+      if (cards[first].symbol === cards[second].symbol) {
+        cards[first].matched = true;
+        cards[second].matched = true;
+        found++;
+        first = null;
+        second = null;
+        updateStats();
+        render();
+        if (found === cards.length / 2) {
+          messageEl.textContent = `🎉 ¡Lo conseguiste! Encontraste todas las parejas en ${attempts} intentos.`;
+        } else {
+          messageEl.textContent = "¡Muy bien! Esa pareja coincide. Sigue buscando.";
+        }
+      } else {
+        locked = true;
+        messageEl.textContent = "No coinciden. Observa sus posiciones e inténtalo de nuevo.";
+        const a = first;
+        const b = second;
+        setTimeout(() => {
+          cards[a].revealed = false;
+          cards[b].revealed = false;
+          first = null;
+          second = null;
+          locked = false;
+          render();
+          messageEl.textContent = "¿Recuerdas dónde viste sus parejas?";
+        }, 900);
+      }
+    }
+
+    document.getElementById("startBtn").addEventListener("click", newGame);
+    hideBtn.addEventListener("click", hideAll);
+    level.addEventListener("change", newGame);
+    newGame();
+  </script>
+</body>
+</html>
